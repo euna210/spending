@@ -401,13 +401,14 @@
     const LEGACY_TX_KEY = "moonbyul_spending_v3";
     const SETTINGS_KEY = "hobby_spending_settings_v1";
 
-    const CATS = [
-      { key:"concert", label:"공연", color:"var(--concert)" },
-      { key:"traffic", label:"교통", color:"var(--traffic)" },
-      { key:"goods",   label:"굿즈", color:"var(--goods)" },
-      { key:"stay",    label:"숙박", color:"var(--stay)" },
-      { key:"sub",     label:"정기결제", color:"var(--sub)" }
-    ];
+ const CATS = [
+  { key:"concert", label:"티켓·예매",   color:"var(--concert)" },
+  { key:"traffic", label:"교통",        color:"var(--traffic)" },
+  { key:"stay",    label:"숙박",        color:"var(--stay)" },
+  { key:"goods",   label:"MD",          color:"var(--goods)" },
+  { key:"sub",     label:"구독·멤버십", color:"var(--sub)" }
+];
+
     const catLabel = Object.fromEntries(CATS.map(c => [c.key, c.label]));
     const catColor = Object.fromEntries(CATS.map(c => [c.key, c.color]));
 
