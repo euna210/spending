@@ -780,6 +780,51 @@ document.getElementById("saveSettings").onclick = () => {
 
     applyBranding();
     rerenderAll();
+
+    const API_BASE = "http://127.0.0.1:8000";
+
+function mapMcpItemToCategory(item) {
+  const name = (item.name || "").toLowerCase();
+  const catId = item.cat_id || "";
+
+  if (catId === "c11") return "traffic";
+  if (/호텔|숙소|모텔|펜션|리조트|에어비앤비|stay/.test(name)) return "stay";
+  if (/md|굿즈|앨범|포카|응원봉|슬로건|유니폼|goods/.test(name)) return "goods";
+  if (/구독|멤버십|버블|위버스|정기결제|sub/.test(name)) return "sub";
+  if (catId === "c19") return "concert";
+
+  return "concert";
+}
+
+async function previewExpensesFromText(text, defaultDate) {
+  const res = await fetch(`${API_BASE}/api/expenses/preview`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text })
+  });
+  if (!res.ok) {
+    throw new Error(`미리보기 요청 실패 (${res.status})`);
+  }
+  const data = await res.json();
+  const rawItems = data?.split?.items || [];
+
+  const draftItems = rawItems.map((item, idx) => ({
+    id: `${Date.now()}_${idx}`,
+    date: defaultDate,
+    name: item.name || "항목",
+    amount: Number(item.amount) || 0,
+    category: mapMcpItemToCategory(item),
+    rawCategory: item.category || item.cat_id || "",
+    checked: true
+  }));
+
+  return {
+    privateInfo: data.private_info || null,
+    counted: data?.split?.counted || null,
+    items: draftItems
+  };
+}
+
   </script>
 </body>
 </html>
